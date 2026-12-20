@@ -1,5 +1,5 @@
-import { saveTrack } from "./database";
-import { extractMetadata } from "./music";
+import { saveTrack } from "./database.js";
+import { extractMetadata } from "./music.js";
 
 export async function importMusic(files) {
   for (const f of files) {
