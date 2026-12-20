@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Acceleron't!</title>
+  </head>
+  <body>
+    <div class="navbar">
+      <img id="logo" src="assets/Acceleron't.png" alt="logo" />
+      <input
+        type="file"
+        id="explorer"
+        accept="audio/*"
+        multiple
+        hidden="hidden"
+      />
+      <!-- Accepts audio I think idk I had to look up stackoverflow -->
+      <a href="https://github.com/anonstella/" target="_blank"
+        ><nav>GitHub</nav></a
+      >
+      <a id="music-importer" href="#"><nav>Import</nav></a>
+      <a href="#"><nav>Link</nav></a>
+      <!-- This thing is for linking to other music sources idk if it'll ever be implemented -->
+    </div>
+
+    <div class="container">
+      <div class="interface">
+        <!-- <a id="configure">Mode</a> -->
+        <button
+          id="configure"
+          type="button"
+          aria-expanded="false"
+          aria-controls="configure-options"
+        >
+          Mode
+        </button>
+        <div id="configure-options" class="configure-options">
+          <a href="#" id="cassette">Cassette</a>
+          <a href="#" id="vinyl">Vinyl</a>
+        </div>
+
+        <div class="cassette-player">
+          <div class="cassette-stage">
+            <img
+              src="assets/reel_plastic.png"
+              class="reel reel-front-left"
+              aria-hidden="true"
+            />
+            <img
+              src="assets/reel_plastic.png"
+              class="reel reel-front-right"
+              aria-hidden="true"
+            />
+
+            <img
+              src="assets/cassette.png"
+              class="cassette-overlay"
+              alt="cassette-overlay"
+            />
+
+            <img
+              src="assets/reel.png"
+              class="reel reel-left"
+              aria-hidden="true"
+            />
+            <img
+              src="assets/reel.png"
+              class="reel reel-right"
+              aria-hidden="true"
+            />
+          </div>
+        </div>
+
+        <div class="vinyl-player">
+          <div class="vinyl-stage" hidden>
+            <img
+              src="assets/vinyl_PlayerStick.png"
+              class="vinyl-stick"
+              aria-hidden="true"
+            />
+            <img
+              src="assets/vinyl_body.png"
+              class="vinyl-body"
+              aria-hidden="true"
+            />
+            <img src="assets/vinyl.png" class="vinyl-disc" aria-hidden="true" />
+          </div>
+        </div>
+      </div>
+      <div class="controls">
+        <button id="play-toggle" type="button" aria-pressed="false">
+          Play
+        </button>
+        <h3>Next In Line:</h3>
+        <ol id="tracks"></ol>
+      </div>
+    </div>
+  </body>
+  <script type="module" src="src/script.js"></script>
+</html>

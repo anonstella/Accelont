@@ -1,0 +1,223 @@
+body {
+  background: #cce9ff;
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0px;
+}
+
+#logo {
+  width: 10%;
+  height: 10%;
+}
+
+.navbar {
+  align-items: center;
+  display: flex;
+  justify-content: space-evenly;
+  background-color: rgba(0, 0, 0, 0.2);
+  padding: 12px;
+}
+
+a {
+  text-decoration: none;
+  color: black;
+  transition: 0.2s ease-out;
+}
+
+nav {
+  font-size: 1.25em;
+}
+
+a:hover {
+  border: 2px solid black;
+  padding: 2px;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.interface {
+  min-height: 400px;
+  width: 100%;
+}
+
+.controls {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.configure-options:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  align-items: justify;
+  gap: 0.2rem;
+  border: 2px solid;
+  max-width: 90px;
+}
+
+.configure-options a {
+  border: 2px solid gray;
+}
+
+#configure button {
+  background-color: green;
+  color: white;
+  border-radius: 3px;
+  transition: 0.2s ease-in-out;
+}
+
+#configure button:hover {
+  cursor: pointer;
+  transform: scale(1.1, 1.1);
+}
+
+/* Cassette */
+
+.cassette-player {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.cassette-stage {
+  position: absolute;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Bottom Layer reel */
+
+.reel {
+  position: absolute;
+  height: auto;
+  object-fit: contain;
+  transform-origin: center;
+  pointer-events: none;
+
+  animation: spin 2.5s linear infinite;
+  animation-play-state: paused;
+}
+
+.reel-left,
+.reel-right {
+  z-index: 1;
+  top: 25%;
+}
+
+.reel-left {
+  left: 15%;
+}
+
+.reel-right {
+  right: 15%;
+}
+
+/* Middle layer overlay */
+
+.cassette-overlay {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin-inline: auto;
+  display: block;
+  object-fit: contain;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Front Layer wheel */
+.reel-front-left,
+.reel-front-right {
+  z-index: 3;
+  top: 36.5%;
+}
+
+.reel-front-left {
+  left: 22%;
+}
+
+.reel-front-right {
+  right: 22%;
+}
+
+/* Vinyl */
+
+.vinyl-player {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.vinyl-stage {
+  position: absolute;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.vinyl-body {
+  position: relative;
+  z-index: 1;
+}
+
+.vinyl-disc {
+  position: absolute;
+  height: auto;
+  object-fit: contain;
+  transform-origin: center;
+  pointer-events: none;
+  z-index: 2;
+
+  animation: spin 2.5s linear infinite;
+  animation-play-state: paused;
+  left: 3%;
+  top: 10%;
+}
+
+.vinyl-stick {
+  position: absolute;
+  height: auto;
+  object-fit: contain;
+  transform-origin: center;
+  pointer-events: none;
+
+  right: 15%;
+  top: 10%;
+  z-index: 3;
+}
+
+/* Spinning handler */
+
+.cassette-stage.is-running .reel {
+  animation-play-state: running;
+}
+
+.vinyl-stage.is-running .vinyl-disc {
+  animation-play-state: running;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reel {
+    animation: none;
+  }
+}
+
+.controls {
+  display: absolute;
+  align-items: center;
+}
