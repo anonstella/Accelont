@@ -1,6 +1,6 @@
-import { importMusic } from "./importer";
-import { getAllTracks, openDatabase } from "./database";
-import { selectTrack, togglePlayback, getPlaybackState } from "./player";
+import { importMusic } from "./importer.js";
+import { getAllTracks, openDatabase } from "./database.js";
+import { selectTrack, togglePlayback, getPlaybackState } from "./player.js";
 
 const musicImporter = document.querySelector("#music-importer");
 const explorerPrompt = document.querySelector("#explorer");
