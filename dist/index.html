@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Acceleron't!</title>
+    <script type="module" crossorigin src="/assets/index-qDgyy54m.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-CGguqr29.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-3Tg6Bhlt.css">
+  </head>
+  <body>
+    <div class="navbar">
+      <img id="logo" src="/assets/Acceleron't-buCaBeix.png" alt="logo" />
+      <input
+        type="file"
+        id="explorer"
+        accept="audio/*"
+        multiple
+        hidden="hidden"
+      />
+      <!-- Accepts audio I think idk I had to look up stackoverflow -->
+      <a href="https://github.com/anonstella/" target="_blank"
+        ><nav>GitHub</nav></a
+      >
+      <a id="music-importer" href="#"><nav>Import</nav></a>
+      <a href="#"><nav>Link</nav></a>
+      <!-- This thing is for linking to other music sources idk if it'll ever be implemented -->
+    </div>
+
+    <div class="container">
+      <div class="interface">
+        <!-- <a id="configure">Mode</a> -->
+        <button
+          id="configure"
+          type="button"
+          aria-expanded="false"
+          aria-controls="configure-options"
+        >
+          Mode
+        </button>
+        <div id="configure-options" class="configure-options">
+          <a href="#" id="cassette">Cassette</a>
+          <a href="#" id="vinyl">Vinyl</a>
+        </div>
+
+        <div class="cassette-player">
+          <div class="cassette-stage">
+            <img
+              src="data:image/png;base64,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"
+              class="reel reel-front-left"
+              aria-hidden="true"
+            />
+            <img
+              src="data:image/png;base64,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"
+              class="reel reel-front-right"
+              aria-hidden="true"
+            />
+
+            <img
+              src="/assets/cassette-1RMUW5XA.png"
+              class="cassette-overlay"
+              alt="cassette-overlay"
+            />
+
+            <img
+              src="/assets/reel-GIdyQoMb.png"
+              class="reel reel-left"
+              aria-hidden="true"
+            />
+            <img
+              src="/assets/reel-GIdyQoMb.png"
+              class="reel reel-right"
+              aria-hidden="true"
+            />
+          </div>
+        </div>
+
+        <div class="vinyl-player">
+          <div class="vinyl-stage" hidden>
+            <img
+              src="/assets/vinyl_PlayerStick-BDyJstJs.png"
+              class="vinyl-stick"
+              aria-hidden="true"
+            />
+            <img
+              src="/assets/vinyl_body-Dtqtc2qB.png"
+              class="vinyl-body"
+              aria-hidden="true"
+            />
+            <img src="/assets/vinyl-FN3q-g3_.png" class="vinyl-disc" aria-hidden="true" />
+          </div>
+        </div>
+      </div>
+      <div class="controls">
+        <button id="play-toggle" type="button" aria-pressed="false">
+          Play
+        </button>
+        <h3>Next In Line:</h3>
+        <ol id="tracks"></ol>
+      </div>
+    </div>
+  </body>
+</html>
