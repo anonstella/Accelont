@@ -1,5 +1,3 @@
-// Created for handling music
-
 import { parseBlob } from "music-metadata";
 
 export async function extractMetadata(file) {
