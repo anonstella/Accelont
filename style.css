@@ -52,6 +52,7 @@ a:hover {
 }
 
 .configure-options:not([hidden]) {
+  position: absolute;
   display: flex;
   flex-direction: column;
   align-items: justify;
@@ -220,4 +221,14 @@ a:hover {
 .controls {
   display: absolute;
   align-items: center;
+}
+
+#progress-bar {
+  width: 500px;
+}
+
+.controls-manipulation {
+  display: flex;
+  flex-direction: row;
+  gap: 0.5rem;
 }

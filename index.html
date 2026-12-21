@@ -25,6 +25,7 @@
       <!-- This thing is for linking to other music sources idk if it'll ever be implemented -->
     </div>
 
+    <br />
     <div class="container">
       <div class="interface">
         <!-- <a id="configure">Mode</a> -->
@@ -90,9 +91,37 @@
         </div>
       </div>
       <div class="controls">
-        <button id="play-toggle" type="button" aria-pressed="false">
-          Play
-        </button>
+        <div class="playback-progress">
+          <span id="current-duration">0:00</span>
+          <input
+            type="range"
+            id="progress-bar"
+            min="0"
+            max="100"
+            value="0"
+            step="1"
+          />
+          <span id="duration">0:00</span>
+          <input
+            type="range"
+            id="volume-bar"
+            min="0"
+            max="100"
+            value="100"
+            step="1"
+          />
+        </div>
+        <div class="controls-manipulation">
+          <button id="skip-previous" type="button" aria-pressed="false">
+            Previous
+          </button>
+          <button id="play-toggle" type="button" aria-pressed="false">
+            Play
+          </button>
+          <button id="skip-next" type="button" aria-pressed="false">
+            Next
+          </button>
+        </div>
         <h3>Next In Line:</h3>
         <ol id="tracks"></ol>
       </div>

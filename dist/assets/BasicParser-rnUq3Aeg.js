@@ -1,1 +1,0 @@
-import{n as e}from"./rolldown-runtime-CGguqr29.js";import{bt as t,mt as n,vt as r}from"./index-qDgyy54m.js";var i,a=e((()=>{r(),i=class{metadata;tokenizer;options;constructor(e,t,r){n(r),this.metadata=e,this.tokenizer=t,this.options=r}readToken(e,n){return t(this.tokenizer,e,this.options,n)}}}));export{a as n,i as t};

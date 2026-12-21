@@ -35,39 +35,6 @@ export function openDatabase() {
   });
 }
 
-// // chatGPT generated this so I can debug what the hell is wrong with my code
-// export function openDatabase() {
-//   return new Promise((resolve, reject) => {
-//     console.log("1. Opening database...");
-
-//     const request = indexedDB.open(DB_NAME, DB_VERSION);
-
-//     request.onupgradeneeded = (event) => {
-//       console.log("2. Database upgrade triggered");
-
-//       const db = event.target.result;
-
-//       if (!db.objectStoreNames.contains(STORE_NAME)) {
-//         db.createObjectStore(STORE_NAME, { keyPath: "id" });
-//       }
-//     };
-
-//     request.onsuccess = () => {
-//       console.log("3. Database opened successfully");
-//       resolve(request.result);
-//     };
-
-//     request.onerror = () => {
-//       console.error("Database error:", request.error);
-//       reject(request.error);
-//     };
-
-//     request.onblocked = () => {
-//       console.error("Database opening blocked");
-//     };
-//   });
-// }
-
 export async function saveTrack(track) {
   const db = await openDatabase();
 
@@ -129,7 +96,7 @@ export async function deleteTrack(trackId) {
     const transaction = db.transaction(STORE_NAME, "readwrite"); // sets the database to read-write mode
     const store = transaction.objectStore(STORE_NAME); // finds the table array I think
 
-    store.delete(trackId); // "puts" the track into the store
+    store.delete(trackId); // "removes" the track from the store
 
     transaction.oncomplete = () => {
       db.close();

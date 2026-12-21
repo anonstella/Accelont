@@ -1,6 +1,18 @@
 import { importMusic } from "./importer.js";
-import { getAllTracks, openDatabase } from "./database.js";
-import { selectTrack, togglePlayback, getPlaybackState } from "./player.js";
+import { getAllTracks, deleteTrack } from "./database.js";
+import {
+  audioPlayer,
+  selectTrack,
+  togglePlayback,
+  getPlaybackState,
+  getAudioDuration,
+  elapsed,
+  jumpElapse,
+  setVolume,
+  setQueue,
+  skipTrack,
+  modifyVolume,
+} from "./player.js";
 
 const musicImporter = document.querySelector("#music-importer");
 const explorerPrompt = document.querySelector("#explorer");
@@ -15,6 +27,15 @@ const vinyl_toggle = document.querySelector("#vinyl");
 const playBtn = document.querySelector("#play-toggle");
 const cassette = document.querySelector(".cassette-stage");
 const vinyl = document.querySelector(".vinyl-stage");
+
+const duration = document.querySelector("#duration");
+const curDuration = document.querySelector("#current-duration");
+
+const progress = document.querySelector("#progress-bar");
+const volumeAdjust = document.querySelector("#volume-bar");
+
+const nextBtn = document.querySelector("#skip-next");
+const previousBtn = document.querySelector("#skip-previous");
 
 // Mode handler
 cassette_toggle.addEventListener("click", () => {
@@ -48,9 +69,9 @@ musicImporter.addEventListener("click", (e) => {
 
 explorerPrompt.addEventListener("change", async (e) => {
   await importMusic(e.target.files);
+  await refreshLibs();
 
-  const tracks = await getAllTracks();
-  console.log("List of imported tracks: ", tracks);
+  e.target.value = "";
 });
 
 mode.addEventListener("click", () => {
@@ -65,24 +86,100 @@ function renderTracks(libTracks) {
   for (const track of libTracks) {
     const li = document.createElement("li");
     const btn = document.createElement("button");
+    const deleteBtn = document.createElement("button");
 
     btn.textContent = `${track.artist} - ${track.title}`;
+    deleteBtn.textContent = "Delete";
+    deleteBtn.style.backgroundColor = "red";
+    deleteBtn.style.color = "white";
 
-    btn.addEventListener("click", () => {
+    btn.addEventListener("click", async () => {
       selectTrack(track);
-      console.log("Selected tracK: ", track.title);
+
+      await updateTrackDuration(track);
     });
 
-    li.appendChild(btn);
+    deleteBtn.addEventListener("click", async () => {
+      await deleteTrack(track.id);
+      await refreshLibs();
+    });
+    li.append(btn, deleteBtn);
     tracks.appendChild(li);
   }
 }
 
-async function loadLibs() {
-  console.log("Loading library...");
+async function refreshLibs() {
   const libTracks = await getAllTracks();
 
+  setQueue(libTracks);
   renderTracks(libTracks);
 }
 
-loadLibs();
+// Constantly updates the time
+audioPlayer.addEventListener("timeupdate", () => {
+  const curTime = Math.floor(elapsed());
+  progress.value = curTime;
+  // dur = Math.round(dur);s
+
+  let minutes = Math.floor(curTime / 60);
+  let seconds = curTime % 60;
+
+  curDuration.textContent = `${minutes}:${String(seconds).padStart(2, "0")}`;
+});
+
+progress.addEventListener("input", (e) => {
+  jumpElapse(Number(e.target.value));
+});
+
+volumeAdjust.addEventListener("input", (e) => {
+  setVolume(Number(e.target.value));
+});
+
+nextBtn.addEventListener("click", async () => {
+  const track = skipTrack(1); // adds 1 to index
+  if (track) await updateTrackDuration(track);
+});
+previousBtn.addEventListener("click", async () => {
+  const track = skipTrack(-1); // subtracts 1 from index
+  if (track) await updateTrackDuration(track);
+});
+
+// AUTOPLAY
+audioPlayer.addEventListener("ended", async () => {
+  try {
+    const track = skipTrack(1);
+    if (track) await updateTrackDuration(track);
+  } catch (error) {
+    console.error("Autoplay failed: ", error); // handles possible errors
+  }
+});
+
+async function updateTrackDuration(track) {
+  const dur = Math.floor(await getAudioDuration(track));
+
+  progress.max = dur;
+  progress.value = 0;
+  let minutes = Math.floor(dur / 60);
+  let seconds = dur % 60;
+
+  curDuration.textContent = "0:00";
+  duration.textContent = `${minutes}:${String(seconds).padStart(2, "0")}`;
+}
+
+// listening for keyboard inputs (space for play)
+addEventListener("keydown", (e) => {
+  if (e.code === "Space" && e.target.tagName !== "INPUT") {
+    console.log("Space invoked!");
+    e.preventDefault();
+    playBtn.click();
+  } else if (e.key === "-" && e.target.tagName !== "INPUT") {
+    const nVolume = modifyVolume(-10);
+    volumeAdjust.value = nVolume * 100;
+    console.log(volumeAdjust.value);
+  } else if (e.key === "=" && e.target.tagName !== "INPUT") {
+    const nVolume = modifyVolume(10);
+    volumeAdjust.value = nVolume * 100;
+  }
+});
+
+await refreshLibs();

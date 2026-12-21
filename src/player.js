@@ -2,10 +2,16 @@
 // import { getTrack } from "./database";
 let currentTrack = null;
 let currentAudioURL = null;
+let currentAudioProgress = null;
 
-const audioPlayer = new Audio();
+// This is for the queue system (so Autoplay and skip/previous works)
+let currentQueue = [];
+let currentIndex = -1;
+
+export const audioPlayer = new Audio();
 
 export function selectTrack(track) {
+  currentIndex = currentQueue.findIndex((item) => item.id === track.id); // lets selectTrack know what current track index is
   currentTrack = track;
 
   if (currentAudioURL) {
@@ -33,4 +39,78 @@ export function getPlaybackState() {
     isPlaying: !audioPlayer.paused,
     currentTrack,
   };
+}
+
+export function getAudioElement() {
+  return {
+    currentTime: audioPlayer.currentTime,
+    duration: audioPlayer.duration || 0,
+  };
+}
+
+export function getAudioDuration() {
+  return new Promise((resolve, reject) => {
+    if (audioPlayer.readyState >= 1) {
+      resolve(audioPlayer.duration);
+      return;
+    }
+
+    audioPlayer.addEventListener(
+      "loadedmetadata",
+      () => {
+        console.log(audioPlayer.duration);
+        resolve(audioPlayer.duration);
+      },
+      { once: true },
+    );
+
+    audioPlayer.addEventListener(
+      "error",
+      () => {
+        reject(new Error("Unable to read audio metadata"));
+      },
+      { once: true },
+    );
+  });
+}
+
+export function elapsed() {
+  return audioPlayer.currentTime;
+}
+
+export function jumpElapse(time) {
+  audioPlayer.currentTime = time;
+}
+
+export function setVolume(level) {
+  level = level / 100;
+  audioPlayer.volume = level;
+}
+
+// cloned from setVolume to accomodate with functions that needed change instead of specific level
+export function modifyVolume(delta) {
+  const newDelta = audioPlayer.volume + delta / 100;
+  audioPlayer.volume = Math.max(0, Math.min(1, newDelta));
+
+  return audioPlayer.volume;
+}
+
+export function setQueue(tracks) {
+  currentQueue = tracks;
+}
+
+export async function skipTrack(state) {
+  if (currentQueue.length == 0) return;
+
+  currentIndex += state;
+
+  // loops the entire index if the queue is done
+  currentIndex = (currentIndex + currentQueue.length) % currentQueue.length;
+
+  const next = currentQueue[currentIndex];
+
+  selectTrack(next);
+  await audioPlayer.play();
+
+  return next;
 }

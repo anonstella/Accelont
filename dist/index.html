@@ -4,13 +4,24 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Acceleron't!</title>
-    <script type="module" crossorigin src="/assets/index-qDgyy54m.js"></script>
-    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-CGguqr29.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-3Tg6Bhlt.css">
+    <script type="module" crossorigin src="/Accelont/assets/index-C75nBRMC.js"></script>
+    <link rel="modulepreload" crossorigin href="/Accelont/assets/lib-COoUXR4f.js">
+    <link rel="modulepreload" crossorigin href="/Accelont/assets/MediaFileType-B7hSx-bO.js">
+    <link rel="modulepreload" crossorigin href="/Accelont/assets/validate-DUQRbvOB.js">
+    <link rel="modulepreload" crossorigin href="/Accelont/assets/core-C6g66CPP.js">
+    <link rel="modulepreload" crossorigin href="/Accelont/assets/preload-helper-MrfKjvq0.js">
+    <link rel="modulepreload" crossorigin href="/Accelont/assets/Util-CfsIN5Zm.js">
+    <link rel="modulepreload" crossorigin href="/Accelont/assets/id3v2-DmHQwe0L.js">
+    <link rel="modulepreload" crossorigin href="/Accelont/assets/ID3v2Token-BG11Z-Ou.js">
+    <link rel="modulepreload" crossorigin href="/Accelont/assets/type-hqr378jM.js">
+    <link rel="modulepreload" crossorigin href="/Accelont/assets/TrackInfo-CImwoXxf.js">
+    <link rel="modulepreload" crossorigin href="/Accelont/assets/MetadataCollector-DjxuhHEt.js">
+    <link rel="modulepreload" crossorigin href="/Accelont/assets/ID3v2Loader-ozu3LDC3.js">
+    <link rel="stylesheet" crossorigin href="/Accelont/assets/index-CBA1OmPd.css">
   </head>
   <body>
     <div class="navbar">
-      <img id="logo" src="/assets/Acceleron't-buCaBeix.png" alt="logo" />
+      <img id="logo" src="/Accelont/assets/Acceleron't-buCaBeix.png" alt="logo" />
       <input
         type="file"
         id="explorer"
@@ -27,6 +38,7 @@
       <!-- This thing is for linking to other music sources idk if it'll ever be implemented -->
     </div>
 
+    <br />
     <div class="container">
       <div class="interface">
         <!-- <a id="configure">Mode</a> -->
@@ -57,18 +69,18 @@
             />
 
             <img
-              src="/assets/cassette-1RMUW5XA.png"
+              src="/Accelont/assets/cassette-1RMUW5XA.png"
               class="cassette-overlay"
               alt="cassette-overlay"
             />
 
             <img
-              src="/assets/reel-GIdyQoMb.png"
+              src="/Accelont/assets/reel-GIdyQoMb.png"
               class="reel reel-left"
               aria-hidden="true"
             />
             <img
-              src="/assets/reel-GIdyQoMb.png"
+              src="/Accelont/assets/reel-GIdyQoMb.png"
               class="reel reel-right"
               aria-hidden="true"
             />
@@ -78,23 +90,51 @@
         <div class="vinyl-player">
           <div class="vinyl-stage" hidden>
             <img
-              src="/assets/vinyl_PlayerStick-BDyJstJs.png"
+              src="/Accelont/assets/vinyl_PlayerStick-BDyJstJs.png"
               class="vinyl-stick"
               aria-hidden="true"
             />
             <img
-              src="/assets/vinyl_body-Dtqtc2qB.png"
+              src="/Accelont/assets/vinyl_body-Dtqtc2qB.png"
               class="vinyl-body"
               aria-hidden="true"
             />
-            <img src="/assets/vinyl-FN3q-g3_.png" class="vinyl-disc" aria-hidden="true" />
+            <img src="/Accelont/assets/vinyl-FN3q-g3_.png" class="vinyl-disc" aria-hidden="true" />
           </div>
         </div>
       </div>
       <div class="controls">
-        <button id="play-toggle" type="button" aria-pressed="false">
-          Play
-        </button>
+        <div class="playback-progress">
+          <span id="current-duration">0:00</span>
+          <input
+            type="range"
+            id="progress-bar"
+            min="0"
+            max="100"
+            value="0"
+            step="1"
+          />
+          <span id="duration">0:00</span>
+          <input
+            type="range"
+            id="volume-bar"
+            min="0"
+            max="100"
+            value="100"
+            step="1"
+          />
+        </div>
+        <div class="controls-manipulation">
+          <button id="skip-previous" type="button" aria-pressed="false">
+            Previous
+          </button>
+          <button id="play-toggle" type="button" aria-pressed="false">
+            Play
+          </button>
+          <button id="skip-next" type="button" aria-pressed="false">
+            Next
+          </button>
+        </div>
         <h3>Next In Line:</h3>
         <ol id="tracks"></ol>
       </div>
