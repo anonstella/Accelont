@@ -13,6 +13,13 @@ import {
   skipTrack,
   modifyVolume,
 } from "./player.js";
+import {
+  saveCurrentTrack,
+  getVolume,
+  saveVolume,
+  loadVolume,
+  loadCurrentTrack,
+} from "./localStorage.js";
 
 const musicImporter = document.querySelector("#music-importer");
 const explorerPrompt = document.querySelector("#explorer");
@@ -37,6 +44,11 @@ const volumeAdjust = document.querySelector("#volume-bar");
 const nextBtn = document.querySelector("#skip-next");
 const previousBtn = document.querySelector("#skip-previous");
 
+loadVolume();
+loadCurrentTrack();
+
+volumeAdjust.value = getVolume() * 100;
+
 // Mode handler
 cassette_toggle.addEventListener("click", () => {
   cassette.hidden = false;
@@ -49,17 +61,28 @@ vinyl_toggle.addEventListener("click", () => {
 });
 
 playBtn.addEventListener("click", async () => {
-  cassette.classList.toggle("is-running");
-  vinyl.classList.toggle("is-running");
-
   await togglePlayback();
 
   const { isPlaying } = getPlaybackState();
 
-  playBtn.textContent = isPlaying ? "Pause" : "Play";
-  playBtn.setAttribute("aria-pressed", String(isPlaying));
+  updatePlaybackUI(isPlaying);
 });
 
+function updatePlaybackUI(state) {
+  cassette.classList.toggle("is-running", state);
+  vinyl.classList.toggle("is-running", state);
+
+  playBtn.textContent = state ? "Pause" : "Play";
+  playBtn.setAttribute("aria-pressed", String(state));
+}
+
+function stopAllUI() {
+  cassette.classList.toggle("is-running", false);
+  vinyl.classList.toggle("is-running", false);
+
+  playBtn.textContent = "Play";
+  playBtn.setAttribute("aria-pressed", String(false));
+}
 // Music handler stuffs
 
 musicImporter.addEventListener("click", (e) => {
@@ -94,8 +117,9 @@ function renderTracks(libTracks) {
     deleteBtn.style.color = "white";
 
     btn.addEventListener("click", async () => {
+      stopAllUI();
       selectTrack(track);
-
+      saveCurrentTrack(track);
       await updateTrackDuration(track);
     });
 
@@ -136,19 +160,27 @@ volumeAdjust.addEventListener("input", (e) => {
 });
 
 nextBtn.addEventListener("click", async () => {
-  const track = skipTrack(1); // adds 1 to index
-  if (track) await updateTrackDuration(track);
+  const track = await skipTrack(1); // adds 1 to index
+  if (track) {
+    await updateTrackDuration(track);
+    await saveCurrentTrack(track);
+  }
 });
 previousBtn.addEventListener("click", async () => {
-  const track = skipTrack(-1); // subtracts 1 from index
-  if (track) await updateTrackDuration(track);
+  const track = await skipTrack(-1); // subtracts 1 from index
+  if (track) {
+    await updateTrackDuration(track);
+    await saveCurrentTrack(track);
+  }
 });
 
 // AUTOPLAY
 audioPlayer.addEventListener("ended", async () => {
   try {
-    const track = skipTrack(1);
+    const track = await skipTrack(1);
     if (track) await updateTrackDuration(track);
+    console.log(track);
+    await saveCurrentTrack(track);
   } catch (error) {
     console.error("Autoplay failed: ", error); // handles possible errors
   }

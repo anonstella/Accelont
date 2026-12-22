@@ -1,5 +1,6 @@
 // some stupid logic here I guess
 // import { getTrack } from "./database";
+import { saveVolume, getVolume, loadVolume } from "./localStorage";
 let currentTrack = null;
 let currentAudioURL = null;
 let currentAudioProgress = null;
@@ -82,16 +83,23 @@ export function jumpElapse(time) {
   audioPlayer.currentTime = time;
 }
 
+export function recalcVol(rawVolume) {
+  return rawVolume / 100;
+}
+
 export function setVolume(level) {
-  level = level / 100;
+  level = recalcVol(level);
   audioPlayer.volume = level;
+  saveVolume(level);
 }
 
 // cloned from setVolume to accomodate with functions that needed change instead of specific level
 export function modifyVolume(delta) {
-  const newDelta = audioPlayer.volume + delta / 100;
-  audioPlayer.volume = Math.max(0, Math.min(1, newDelta));
+  const newDelta = audioPlayer.volume + recalcVol(delta);
+  let finalVolume = Math.max(0, Math.min(1, newDelta));
+  audioPlayer.volume = finalVolume;
 
+  saveVolume(finalVolume);
   return audioPlayer.volume;
 }
 

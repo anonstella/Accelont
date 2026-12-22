@@ -27,8 +27,7 @@
 
     <br />
     <div class="container">
-      <div class="interface">
-        <!-- <a id="configure">Mode</a> -->
+      <div class="mode-selector">
         <button
           id="configure"
           type="button"
@@ -38,10 +37,11 @@
           Mode
         </button>
         <div id="configure-options" class="configure-options">
-          <a href="#" id="cassette">Cassette</a>
-          <a href="#" id="vinyl">Vinyl</a>
+          <a href="#" id="cassette" class="btnMenu">Cassette</a>
+          <a href="#" id="vinyl" class="btnMenu">Vinyl</a>
         </div>
-
+      </div>
+      <div class="interface">
         <div class="cassette-player">
           <div class="cassette-stage">
             <img
@@ -91,6 +91,7 @@
         </div>
       </div>
       <div class="controls">
+        <h3 id="current-song">Currently Playing:</h3>
         <div class="playback-progress">
           <span id="current-duration">0:00</span>
           <input
@@ -122,8 +123,10 @@
             Next
           </button>
         </div>
-        <h3>Next In Line:</h3>
-        <ol id="tracks"></ol>
+      </div>
+      <div class="play-list">
+        <h3>Playlist:</h3>
+        <ul id="tracks"></ul>
       </div>
     </div>
   </body>

@@ -1,6 +1,8 @@
+@import url("https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap");
+
 body {
   background: #cce9ff;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Google Sans", Helvetica, sans-serif;
   margin: 0px;
 }
 
@@ -11,9 +13,13 @@ body {
 
 .navbar {
   align-items: center;
+  font-weight: bold;
   display: flex;
   justify-content: space-evenly;
-  background-color: rgba(0, 0, 0, 0.2);
+  background-color: #fff;
+  border: 4px solid;
+  border-bottom-left-radius: 22px;
+  border-bottom-right-radius: 22px;
   padding: 12px;
 }
 
@@ -32,49 +38,11 @@ a:hover {
   padding: 2px;
 }
 
-.container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2rem;
-}
-
-.interface {
-  min-height: 400px;
-  width: 100%;
-}
-
 .controls {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-}
-
-.configure-options:not([hidden]) {
-  position: absolute;
-  display: flex;
-  flex-direction: column;
-  align-items: justify;
-  gap: 0.2rem;
-  border: 2px solid;
-  max-width: 90px;
-}
-
-.configure-options a {
-  border: 2px solid gray;
-}
-
-#configure button {
-  background-color: green;
-  color: white;
-  border-radius: 3px;
-  transition: 0.2s ease-in-out;
-}
-
-#configure button:hover {
-  cursor: pointer;
-  transform: scale(1.1, 1.1);
 }
 
 /* Cassette */
@@ -218,11 +186,90 @@ a:hover {
   }
 }
 
-.controls {
-  display: absolute;
-  align-items: center;
+.container {
+  display: grid;
+  grid-template-columns: 1fr 0.75fr;
+  grid-template-rows: 0.25fr 0.5fr 1fr;
+  min-height: 100vh;
 }
 
+.interface {
+  grid-area: 2 / 1 / 3 / 2;
+}
+
+.mode-selector {
+  grid-area: 1 / 1 / 2 / 2;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#configure {
+  position: absolute;
+  top: 50%;
+  left: 27%;
+  background-color: white;
+  padding: 10px;
+  border-radius: 55px;
+}
+
+.configure-options:not([hidden]) {
+  position: absolute;
+
+  top: 50%;
+
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+
+  gap: 0.5rem;
+  z-index: 10;
+}
+
+.btnMenu {
+  background: white;
+  border: 4px solid;
+  border-radius: 55px;
+  padding: 10px;
+}
+a.btnMenu:hover {
+  padding: 15px;
+}
+.configure-options a {
+  border: 2px solid gray;
+}
+
+.controls {
+  grid-area: 3 / 1 / 4 / 2;
+  align-items: center;
+  width: fit-content;
+  height: fit-content;
+  padding: 30px;
+  justify-self: center;
+  align-self: start;
+  background-color: white;
+  border: 4px solid;
+  border-radius: 50px;
+}
+
+.play-list {
+  grid-area: 1 / 2 / 3 / 3;
+  background-color: white;
+  border: 4px solid;
+  border-radius: 28px;
+  margin: 30px;
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+}
+
+.play-list h3 {
+  position: sticky;
+  top: 0;
+  background-color: white;
+  padding: 10px;
+}
 #progress-bar {
   width: 500px;
 }
