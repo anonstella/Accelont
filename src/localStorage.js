@@ -5,7 +5,7 @@ export function loadVolume() {
   audioPlayer.volume =
     localStorage.getItem("volume") !== null ? getVolume() : 1;
   console.log("loadVolume initialised!");
-  console.log(audioPlayer.volume);
+  // console.log(audioPlayer.volume);
 }
 
 export function getVolume() {
@@ -35,4 +35,10 @@ export async function loadCurrentTrack() {
   if (track) {
     selectTrack(track);
   }
+}
+
+export function getTrackInformation() {
+  const savedId = localStorage.getItem("current_track");
+
+  return savedId;
 }

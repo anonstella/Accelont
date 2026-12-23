@@ -1,5 +1,5 @@
 import { importMusic } from "./importer.js";
-import { getAllTracks, deleteTrack } from "./database.js";
+import { getTrack, getAllTracks, deleteTrack } from "./database.js";
 import {
   audioPlayer,
   selectTrack,
@@ -12,6 +12,7 @@ import {
   setQueue,
   skipTrack,
   modifyVolume,
+  getCurrentIndex,
 } from "./player.js";
 import {
   saveCurrentTrack,
@@ -19,6 +20,7 @@ import {
   saveVolume,
   loadVolume,
   loadCurrentTrack,
+  getTrackInformation,
 } from "./localStorage.js";
 
 const musicImporter = document.querySelector("#music-importer");
@@ -32,6 +34,8 @@ const cassette_toggle = document.querySelector("#cassette");
 const vinyl_toggle = document.querySelector("#vinyl");
 
 const playBtn = document.querySelector("#play-toggle");
+const svgPlay = document.querySelector("#play-icon");
+const svgPause = document.querySelector("#pause-icon");
 const cassette = document.querySelector(".cassette-stage");
 const vinyl = document.querySelector(".vinyl-stage");
 
@@ -44,8 +48,23 @@ const volumeAdjust = document.querySelector("#volume-bar");
 const nextBtn = document.querySelector("#skip-next");
 const previousBtn = document.querySelector("#skip-previous");
 
+const currentSong = document.querySelector("#current-song");
+const currentTime = document.querySelector("#current-time");
+
+// Initialisers
+
 loadVolume();
 loadCurrentTrack();
+UpdateTrackName();
+updateTrackDuration(getTrack(String(getTrackInformation())));
+
+// restores the index of a song
+initialiseUI();
+//
+
+setInterval(() => {
+  updateCurrentTime();
+}, 100);
 
 volumeAdjust.value = getVolume() * 100;
 
@@ -68,11 +87,17 @@ playBtn.addEventListener("click", async () => {
   updatePlaybackUI(isPlaying);
 });
 
+function initialiseUI() {
+  svgPlay.classList.remove("hidden");
+  svgPause.classList.add("hidden");
+}
+
 function updatePlaybackUI(state) {
   cassette.classList.toggle("is-running", state);
   vinyl.classList.toggle("is-running", state);
 
-  playBtn.textContent = state ? "Pause" : "Play";
+  svgPlay.classList.toggle("hidden", state);
+  svgPause.classList.toggle("hidden", !state);
   playBtn.setAttribute("aria-pressed", String(state));
 }
 
@@ -80,7 +105,8 @@ function stopAllUI() {
   cassette.classList.toggle("is-running", false);
   vinyl.classList.toggle("is-running", false);
 
-  playBtn.textContent = "Play";
+  // playBtn.textContent = "Play";
+  // initialiseUI();
   playBtn.setAttribute("aria-pressed", String(false));
 }
 // Music handler stuffs
@@ -109,9 +135,16 @@ function renderTracks(libTracks) {
   for (const track of libTracks) {
     const li = document.createElement("li");
     const btn = document.createElement("button");
+    btn.className = "musics";
+    // btn.style = "";
     const deleteBtn = document.createElement("button");
+    deleteBtn.className = "musics-delete";
+    li.className = "music-li";
 
-    btn.textContent = `${track.artist} - ${track.title}`;
+    let tracktitle = track.title;
+    tracktitle = tracktitle.substring(0, tracktitle.length - 4);
+
+    btn.textContent = `${track.artist} - ${tracktitle}`;
     deleteBtn.textContent = "Delete";
     deleteBtn.style.backgroundColor = "red";
     deleteBtn.style.color = "white";
@@ -121,6 +154,9 @@ function renderTracks(libTracks) {
       selectTrack(track);
       saveCurrentTrack(track);
       await updateTrackDuration(track);
+      // await updatePlaybackUI();
+      initialiseUI();
+      await UpdateTrackName();
     });
 
     deleteBtn.addEventListener("click", async () => {
@@ -137,6 +173,16 @@ async function refreshLibs() {
 
   setQueue(libTracks);
   renderTracks(libTracks);
+
+  const savedId = getTrackInformation();
+
+  const savedTrack = libTracks.find((track) => track.id === savedId);
+
+  if (savedTrack) {
+    selectTrack(savedTrack);
+  }
+
+  console.log(`Current song index: ${getCurrentIndex()}`);
 }
 
 // Constantly updates the time
@@ -164,6 +210,7 @@ nextBtn.addEventListener("click", async () => {
   if (track) {
     await updateTrackDuration(track);
     await saveCurrentTrack(track);
+    await UpdateTrackName();
   }
 });
 previousBtn.addEventListener("click", async () => {
@@ -171,6 +218,7 @@ previousBtn.addEventListener("click", async () => {
   if (track) {
     await updateTrackDuration(track);
     await saveCurrentTrack(track);
+    await UpdateTrackName();
   }
 });
 
@@ -181,6 +229,7 @@ audioPlayer.addEventListener("ended", async () => {
     if (track) await updateTrackDuration(track);
     console.log(track);
     await saveCurrentTrack(track);
+    await UpdateTrackName();
   } catch (error) {
     console.error("Autoplay failed: ", error); // handles possible errors
   }
@@ -213,5 +262,22 @@ addEventListener("keydown", (e) => {
     volumeAdjust.value = nVolume * 100;
   }
 });
+
+async function UpdateTrackName() {
+  let curTrack = await getTrack(String(getTrackInformation()));
+  let ctitle = curTrack.title;
+  ctitle = ctitle.substring(0, ctitle.length - 4);
+  currentSong.textContent = `Currently playing: ${String(curTrack.artist)} - ${ctitle}`;
+}
+
+async function updateCurrentTime() {
+  const date = new Date();
+  let hours = date.getHours();
+  let minutes = String(date.getMinutes()).padStart(2, "0");
+  let seconds = String(date.getSeconds()).padStart(2, "0");
+  let state = hours > 12 ? "PM" : "AM";
+  let hours_metric = hours > 12 ? hours - 12 : hours;
+  currentTime.textContent = `${hours_metric}:${minutes}:${seconds} ${state}`;
+}
 
 await refreshLibs();

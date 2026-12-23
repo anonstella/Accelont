@@ -55,7 +55,7 @@ a:hover {
 }
 
 .cassette-stage {
-  position: absolute;
+  position: relative;
   overflow: hidden;
   isolation: isolate;
 }
@@ -125,7 +125,7 @@ a:hover {
 }
 
 .vinyl-stage {
-  position: absolute;
+  position: relative;
   overflow: hidden;
   isolation: isolate;
 }
@@ -188,8 +188,8 @@ a:hover {
 
 .container {
   display: grid;
-  grid-template-columns: 1fr 0.75fr;
-  grid-template-rows: 0.25fr 0.5fr 1fr;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: 0.2fr 1fr;
   min-height: 100vh;
 }
 
@@ -201,7 +201,7 @@ a:hover {
   grid-area: 1 / 1 / 2 / 2;
   position: relative;
   display: flex;
-  align-items: center;
+  /* align-items: center; */
   justify-content: center;
 }
 
@@ -240,28 +240,40 @@ a.btnMenu:hover {
   border: 2px solid gray;
 }
 
-.controls {
-  grid-area: 3 / 1 / 4 / 2;
-  align-items: center;
+.interface {
+  grid-area: 2 / 1 / 3 / 2;
+  display: flex;
+  flex-direction: column;
   width: fit-content;
   height: fit-content;
-  padding: 30px;
   justify-self: center;
   align-self: start;
   background-color: white;
   border: 4px solid;
   border-radius: 50px;
+  grid-auto-flow: column;
+  align-items: center;
+  justify-items: center;
+  padding: 30px;
 }
 
 .play-list {
-  grid-area: 1 / 2 / 3 / 3;
+  grid-area: 2 / 2 / 3 / 3;
   background-color: white;
   border: 4px solid;
   border-radius: 28px;
-  margin: 30px;
-  min-height: 0;
-  min-width: 0;
+  /* width: fit-content; */
+  /* height: fit-content; */
+  /* min-height: 0; */
+  /* min-width: 0; */
   overflow-y: auto;
+  /* align-items: center; */
+  /* justify-self: center; */
+  justify-items: center;
+  margin: 15px;
+  margin-top: 0;
+  margin-bottom: 0;
+  /* padding: 12px; */
 }
 
 .play-list h3 {
@@ -277,5 +289,77 @@ a.btnMenu:hover {
 .controls-manipulation {
   display: flex;
   flex-direction: row;
+  gap: 0.5rem;
+}
+
+#tracks::-webkit-scrollbar {
+  display: none;
+}
+
+svg {
+  transform: scale(2);
+}
+
+svg.hidden {
+  display: none;
+}
+
+.controls-button {
+  padding: 15px;
+  background-color: white;
+  border: 4px solid black;
+  border-radius: 55px;
+  transition: 0.3s ease;
+}
+
+.controls-button:hover {
+  transform: scale(1.1);
+}
+
+ul {
+  list-style-type: none;
+}
+
+#current-time {
+  position: absolute;
+}
+
+#progress-bar {
+  accent-color: #f7b32b;
+  border: 0;
+}
+
+#volume-bar {
+  accent-color: #2b83f7;
+  border: 0px;
+}
+
+.musics {
+  font-family: "Google Sans", Helvetica, sans-serif;
+  font-size: 1.25rem;
+  color: black;
+  background-color: white;
+  padding: 12px;
+}
+
+.musics-delete {
+  font-family: "Google Sans", Helvetica, sans-serif;
+  font-size: 1.25rem;
+  color: black;
+  background-color: white;
+  padding: 12px;
+}
+
+.musics-delete:hover {
+  cursor: pointer;
+}
+
+.musics:hover {
+  cursor: pointer;
+}
+
+.music-li {
+  display: flex;
+  align-items: center;
   gap: 0.5rem;
 }

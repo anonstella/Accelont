@@ -28,7 +28,19 @@ Version number will be distinguished as follows:
 
 Otherwise if there's no custom builds or conventional builds, then it's a normal build!
 
-## Ver 1.1a@rev
+## Ver. 1.1b@nightly
+
+23 December, 2026
+<br/>
+
+Brief description: Fixed the bad website design and also some stuffs.
+
+- Fixed more issues such as:
+  - Duration on load not working (before, every time you load a page, the overall duration of a music is 0:00)
+  - Song index jumps back to the first song even if the song is on other index far from 1st
+- UI redesign completed (everything doesn't look bland, basically)
+
+## Ver. 1.1a@rev
 
 22 December, 2026
 <br/>

@@ -113,7 +113,7 @@ export async function deleteTrack(trackId) {
 // at this point you already know what I will say
 export async function getTrack(trackId) {
   // Gets individual track
-  const db = openDatabase();
+  const db = await openDatabase();
 
   return new Promise((resolve, reject) => {
     const transaction = db.transaction(STORE_NAME, "readwrite");

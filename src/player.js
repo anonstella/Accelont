@@ -1,6 +1,7 @@
 // some stupid logic here I guess
 // import { getTrack } from "./database";
 import { saveVolume, getVolume, loadVolume } from "./localStorage";
+import { getTrack } from "./database";
 let currentTrack = null;
 let currentAudioURL = null;
 let currentAudioProgress = null;
@@ -59,7 +60,7 @@ export function getAudioDuration() {
     audioPlayer.addEventListener(
       "loadedmetadata",
       () => {
-        console.log(audioPlayer.duration);
+        // console.log(audioPlayer.duration);
         resolve(audioPlayer.duration);
       },
       { once: true },
@@ -121,4 +122,8 @@ export async function skipTrack(state) {
   await audioPlayer.play();
 
   return next;
+}
+
+export function getCurrentIndex() {
+  return currentIndex;
 }
