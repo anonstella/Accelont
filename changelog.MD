@@ -28,6 +28,17 @@ Version number will be distinguished as follows:
 
 Otherwise if there's no custom builds or conventional builds, then it's a normal build!
 
+## Ver. 1.1c@nightly
+
+24 December, 2026
+<br/>
+
+Brief description: Added responsive web elements (mobiles won't struggle no more!).
+
+- Added UI responsive layout (Very early, so expect glitches: mobile, tablet, displays that can't go big)
+- UI redesign **actually** completed (everything doesn't look bland, like actually)
+-
+
 ## Ver. 1.1b@nightly
 
 23 December, 2026
@@ -52,6 +63,7 @@ Brief description: A lot has changed actually.
   - UI element clipping when play button is unsync to it
   - Play button's state broken
 - Added localStorage for keeping yet another persistent information (for volumes and track id)
+- Retired the old UI
 - Revamped the entire UI (50% done)
 
 ## Ver. 1.0c@fanfare

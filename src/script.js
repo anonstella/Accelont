@@ -51,6 +51,14 @@ const previousBtn = document.querySelector("#skip-previous");
 const currentSong = document.querySelector("#current-song");
 const currentTime = document.querySelector("#current-time");
 
+const phone_MenuBTN = document.querySelector(".mobile-menubtn");
+const phone_navbar = document.querySelector(".navbar-phone");
+
+const phone_mobileopen = document.querySelector(".mobilebtn-open");
+const phone_mobileclose = document.querySelector(".mobilebtn-close");
+
+let menuState = false;
+
 // Initialisers
 
 loadVolume();
@@ -279,5 +287,12 @@ async function updateCurrentTime() {
   let hours_metric = hours > 12 ? hours - 12 : hours;
   currentTime.textContent = `${hours_metric}:${minutes}:${seconds} ${state}`;
 }
+
+phone_MenuBTN.addEventListener("click", () => {
+  menuState = !menuState;
+  phone_navbar.classList.toggle("hidden", !menuState);
+  phone_mobileclose.classList.toggle("hidden", !menuState);
+  phone_mobileopen.classList.toggle("hidden", menuState);
+});
 
 await refreshLibs();

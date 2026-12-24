@@ -1,6 +1,21 @@
 @import url("https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap");
 
+/* *,
+*::before,
+*::after {
+  box-sizing: border-box;
+} */
+
+html {
+  width: 100%;
+  max-width: 100%;
+  min-width: 320px;
+  /* overflow-x: clip; */
+}
+
 body {
+  width: 100%;
+  max-width: 100%;
   background: #cce9ff;
   font-family: "Google Sans", Helvetica, sans-serif;
   margin: 0px;
@@ -189,7 +204,7 @@ a:hover {
 .container {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  grid-template-rows: 0.2fr 1fr;
+  grid-template-rows: 0.05fr 1fr;
   min-height: 100vh;
 }
 
@@ -201,23 +216,26 @@ a:hover {
   grid-area: 1 / 1 / 2 / 2;
   position: relative;
   display: flex;
+  /* justify-content: center; */
   /* align-items: center; */
-  justify-content: center;
 }
 
 #configure {
-  position: absolute;
-  top: 50%;
-  left: 27%;
+  position: relative;
+  /* top: 100%; */
+  left: -380%;
   background-color: white;
   padding: 10px;
   border-radius: 55px;
+  /* justify-content: center;
+  align-items: center; */
 }
 
 .configure-options:not([hidden]) {
   position: absolute;
 
-  top: 50%;
+  top: -20%;
+  left: -250%;
 
   display: flex;
   flex-direction: row;
@@ -262,18 +280,11 @@ a.btnMenu:hover {
   background-color: white;
   border: 4px solid;
   border-radius: 28px;
-  /* width: fit-content; */
-  /* height: fit-content; */
-  /* min-height: 0; */
-  /* min-width: 0; */
   overflow-y: auto;
-  /* align-items: center; */
-  /* justify-self: center; */
   justify-items: center;
   margin: 15px;
   margin-top: 0;
   margin-bottom: 0;
-  /* padding: 12px; */
 }
 
 .play-list h3 {
@@ -362,4 +373,98 @@ ul {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+}
+
+@media (max-width: 1265px) {
+  .container {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 0.05fr repeat(1fr);
+    min-height: 100vh;
+    gap: 15px;
+  }
+
+  .play-list {
+    grid-area: 3 / 1 / 4 / 2;
+    width: fit-content;
+    padding: 25px;
+    justify-self: center;
+  }
+
+  .interface {
+    margin: 0px 15px;
+    padding: 25px;
+  }
+}
+
+.mobile-menubtn {
+  visibility: hidden;
+  position: absolute;
+  background-color: white;
+  width: 50px;
+  height: 50px;
+  border: 4px solid;
+  border-radius: 10px;
+  top: 2%;
+  left: 2%;
+  z-index: 42;
+}
+
+.navbar-phone {
+  display: flex;
+  position: absolute;
+  flex-direction: column;
+  top: 1%;
+  left: 1%;
+  width: 200px;
+  height: 200px;
+  background-color: white;
+  border: 4px solid;
+  z-index: 40;
+  align-items: center;
+  gap: 25px;
+}
+
+.navbar-phone img {
+  position: relative;
+  width: 120px;
+  left: 15%;
+  top: 2%;
+}
+
+.navbar-phone a {
+  transform: none;
+  font-size: 1.5rem;
+}
+
+.navbar-phone.hidden {
+  display: none;
+}
+
+@media (max-width: 572px) {
+  /* .container {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    justify-items: center;
+    padding-inline: 12px;
+    gap: 14px;
+  }
+
+  .interface,
+  .play-list {
+    grid-column: 1;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    justify-self: center;
+    box-sizing: border-box;
+  } */
+
+  .navbar {
+    visibility: hidden;
+  }
+  .mobile-menubtn {
+    visibility: visible;
+  }
 }
