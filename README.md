@@ -1,5 +1,7 @@
 # Acceleron't - An mp3 music player
 
+Disclaimer: When uploading the song, upload the .mp3 and NOT a folder!!! The project can NOT import a folder, only the .mp3! (Sorry for inconveniences!)
+
 Acceleron't is a music player website that uses user's own mp3 files to run.
 
 TLDR: Just explaining what this entire project is.
