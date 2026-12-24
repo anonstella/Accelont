@@ -7,15 +7,16 @@
     <title>Acceleron't!</title>
   </head>
   <body>
+    <input
+      type="file"
+      id="explorer"
+      accept="audio/*"
+      multiple
+      hidden="hidden"
+    />
     <div class="navbar">
       <img id="logo" src="assets/Acceleron't.png" alt="logo" />
-      <input
-        type="file"
-        id="explorer"
-        accept="audio/*"
-        multiple
-        hidden="hidden"
-      />
+
       <!-- Accepts audio I think idk I had to look up stackoverflow -->
       <a href="https://github.com/anonstella/" target="_blank"
         ><nav>GitHub</nav></a
@@ -64,11 +65,13 @@
       <a href="https://github.com/anonstella/" class="phone-a" target="_blank"
         ><nav>GitHub</nav></a
       >
-      <a id="music-importer" class="phone-a" href="#"><nav>Import</nav></a>
+      <a id="music-importer-phone" class="phone-a" href="#"
+        ><nav>Import</nav></a
+      >
     </div>
 
     <br />
-    <div class="container">
+    <div class="container dragndrop-area">
       <div class="interface">
         <div class="mode-selector">
           <button
@@ -82,8 +85,10 @@
           <div id="configure-options" class="configure-options">
             <a href="#" id="cassette" class="btnMenu">Cassette</a>
             <a href="#" id="vinyl" class="btnMenu">Vinyl</a>
+            <a href="#" id="cd" class="btnMenu">CD</a>
           </div>
         </div>
+        <br />
         <div class="cassette-player">
           <div class="cassette-stage">
             <img
@@ -114,6 +119,10 @@
               aria-hidden="true"
             />
           </div>
+        </div>
+
+        <div class="cd-player" hidden>
+          <img src="assets/CD.png" class="cd" aria-hidden="true" />
         </div>
 
         <div class="vinyl-player">

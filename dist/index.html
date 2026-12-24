@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Acceleron't!</title>
-    <script type="module" crossorigin src="/Accelont/assets/index-CDB9sLDt.js"></script>
+    <script type="module" crossorigin src="/Accelont/assets/index-Do_53tYZ.js"></script>
     <link rel="modulepreload" crossorigin href="/Accelont/assets/lib-COoUXR4f.js">
     <link rel="modulepreload" crossorigin href="/Accelont/assets/MediaFileType-B7hSx-bO.js">
     <link rel="modulepreload" crossorigin href="/Accelont/assets/validate-DUQRbvOB.js">
@@ -17,18 +17,19 @@
     <link rel="modulepreload" crossorigin href="/Accelont/assets/TrackInfo-CImwoXxf.js">
     <link rel="modulepreload" crossorigin href="/Accelont/assets/MetadataCollector-DjxuhHEt.js">
     <link rel="modulepreload" crossorigin href="/Accelont/assets/ID3v2Loader-ozu3LDC3.js">
-    <link rel="stylesheet" crossorigin href="/Accelont/assets/index-DnR9YXWi.css">
+    <link rel="stylesheet" crossorigin href="/Accelont/assets/index-I5a7gHo1.css">
   </head>
   <body>
+    <input
+      type="file"
+      id="explorer"
+      accept="audio/*"
+      multiple
+      hidden="hidden"
+    />
     <div class="navbar">
       <img id="logo" src="/Accelont/assets/Acceleron't-buCaBeix.png" alt="logo" />
-      <input
-        type="file"
-        id="explorer"
-        accept="audio/*"
-        multiple
-        hidden="hidden"
-      />
+
       <!-- Accepts audio I think idk I had to look up stackoverflow -->
       <a href="https://github.com/anonstella/" target="_blank"
         ><nav>GitHub</nav></a
@@ -77,11 +78,13 @@
       <a href="https://github.com/anonstella/" class="phone-a" target="_blank"
         ><nav>GitHub</nav></a
       >
-      <a id="music-importer" class="phone-a" href="#"><nav>Import</nav></a>
+      <a id="music-importer-phone" class="phone-a" href="#"
+        ><nav>Import</nav></a
+      >
     </div>
 
     <br />
-    <div class="container">
+    <div class="container dragndrop-area">
       <div class="interface">
         <div class="mode-selector">
           <button
@@ -95,8 +98,10 @@
           <div id="configure-options" class="configure-options">
             <a href="#" id="cassette" class="btnMenu">Cassette</a>
             <a href="#" id="vinyl" class="btnMenu">Vinyl</a>
+            <a href="#" id="cd" class="btnMenu">CD</a>
           </div>
         </div>
+        <br />
         <div class="cassette-player">
           <div class="cassette-stage">
             <img
@@ -127,6 +132,10 @@
               aria-hidden="true"
             />
           </div>
+        </div>
+
+        <div class="cd-player" hidden>
+          <img src="/Accelont/assets/CD-0lvZ56sL.png" class="cd" aria-hidden="true" />
         </div>
 
         <div class="vinyl-player">

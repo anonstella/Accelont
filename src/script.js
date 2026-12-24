@@ -24,6 +24,7 @@ import {
 } from "./localStorage.js";
 
 const musicImporter = document.querySelector("#music-importer");
+const phone_musicImporter = document.querySelector("#music-importer-phone");
 const explorerPrompt = document.querySelector("#explorer");
 const tracks = document.querySelector("#tracks");
 
@@ -32,11 +33,13 @@ const options = document.querySelector("#configure-options");
 
 const cassette_toggle = document.querySelector("#cassette");
 const vinyl_toggle = document.querySelector("#vinyl");
+const cd_toggle = document.querySelector("#cd");
 
 const playBtn = document.querySelector("#play-toggle");
 const svgPlay = document.querySelector("#play-icon");
 const svgPause = document.querySelector("#pause-icon");
 const cassette = document.querySelector(".cassette-stage");
+const cdClass = document.querySelector(".cd-player");
 const vinyl = document.querySelector(".vinyl-stage");
 
 const duration = document.querySelector("#duration");
@@ -56,6 +59,8 @@ const phone_navbar = document.querySelector(".navbar-phone");
 
 const phone_mobileopen = document.querySelector(".mobilebtn-open");
 const phone_mobileclose = document.querySelector(".mobilebtn-close");
+
+const DNDArea = document.querySelector(".dragndrop-area");
 
 let menuState = false;
 
@@ -80,11 +85,19 @@ volumeAdjust.value = getVolume() * 100;
 cassette_toggle.addEventListener("click", () => {
   cassette.hidden = false;
   vinyl.hidden = true;
+  cdClass.hidden = true;
 });
 
 vinyl_toggle.addEventListener("click", () => {
   cassette.hidden = true;
   vinyl.hidden = false;
+  cdClass.hidden = true;
+});
+
+cd_toggle.addEventListener("click", () => {
+  cdClass.hidden = false;
+  cassette.hidden = true;
+  vinyl.hidden = true;
 });
 
 playBtn.addEventListener("click", async () => {
@@ -103,6 +116,7 @@ function initialiseUI() {
 function updatePlaybackUI(state) {
   cassette.classList.toggle("is-running", state);
   vinyl.classList.toggle("is-running", state);
+  cdClass.classList.toggle("is-running", state);
 
   svgPlay.classList.toggle("hidden", state);
   svgPause.classList.toggle("hidden", !state);
@@ -112,6 +126,7 @@ function updatePlaybackUI(state) {
 function stopAllUI() {
   cassette.classList.toggle("is-running", false);
   vinyl.classList.toggle("is-running", false);
+  cdClass.classList.toggle("is-running", false);
 
   // playBtn.textContent = "Play";
   // initialiseUI();
@@ -124,8 +139,25 @@ musicImporter.addEventListener("click", (e) => {
   explorerPrompt.click();
 });
 
+phone_musicImporter.addEventListener("click", (e) => {
+  e.preventDefault();
+  explorerPrompt.click();
+});
+
 explorerPrompt.addEventListener("change", async (e) => {
   await importMusic(e.target.files);
+  await refreshLibs();
+
+  e.target.value = "";
+});
+
+DNDArea.addEventListener("dragover", async (e) => {
+  e.preventDefault();
+});
+
+DNDArea.addEventListener("drop", async (e) => {
+  e.preventDefault();
+  await importMusic(e.dataTransfer.files);
   await refreshLibs();
 
   e.target.value = "";
@@ -134,6 +166,7 @@ explorerPrompt.addEventListener("change", async (e) => {
 mode.addEventListener("click", () => {
   const isOpen = !options.hidden;
   options.hidden = isOpen;
+  mode.classList.toggle("open");
   mode.setAttribute("aria-expanded", String(!isOpen));
 });
 

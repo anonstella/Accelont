@@ -2,9 +2,13 @@
 
 Acceleron't is a music player website that uses user's own mp3 files to run.
 
+TLDR: Just explaining what this entire project is.
+
+Demo: [Click me](https://anonstella.github.io/Accelont)
+
 ## What do I mean?
 
-What I meant is instead of relying on YouTube or Spotify, this one works out of the box! See, normal audio player apps only accept whatever music is in their own platform, which is a huge limitation. Oh and did I tell you that there's a cassette and vinyl player too! (Yes, there's technically more than just that)
+What I meant is instead of relying on YouTube or Spotify, this one works out of the box! See, normal audio player apps only accept whatever music is in their own platform, which is a huge limitation. Oh and did I tell you that there's a cassette and vinyl player too! (Also CDs btw)
 
 That's right! Normal music apps like spotify or youtube does not provide any of those, it's just a minimalistic design. You don't need to tell me twice how boring it looks, cuz I understand!
 
@@ -18,11 +22,20 @@ So without further ado, get started by going to the website linked on this page,
 
 ### Importing the music (Desktop)
 
+There's currently 2 ways you can add a media:
+
+- Drag n Drop
+- Import by explorer
+
+### Drag n Drop
+
+No explanation. Drag your .mp3 in, and that's it!
+
+### Import by explorer
+
 1. Navigate to the navbar, you will see two buttons: GitHub, and Import. Simply click "Import", and a window will appear for you to select the files
 2. Select the music files you want to listen to, and submit
 3. Done! Now you can start listening out of the box, start by selecting any track!
-
-ps. Or you can just Drag and Drop! Either works!
 
 ### Importing the music (mobile)
 
@@ -59,3 +72,7 @@ Here's what is in my kanban board:
 - [ ] Music looping (very likely, depending on whether if it suits my work or not)
 - [ ] Working feedback system (for anyone who wants to submit an idea)
 - [ ] Working discord RPC (though it'll require an installation of a helper app, kinda tedious, and it'll not work on mobile, so very unlikely to add this unless I ported this website into an app)
+
+## License
+
+This project is under the MIT license! For more information, check [here](/LICENSE)

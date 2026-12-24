@@ -1,5 +1,7 @@
 # Acceleront's Changelog
 
+Current project: 1.1c@rc-nightly
+
 Changelog are arranged from latest to oldest. This will be updated every major commits (minor commit will not count, basically).
 
 ## Version number classification
@@ -8,7 +10,7 @@ Version number will be distinguished as follows:
 
 **Ver. 1.0a-z** - normal build, where a-z is build order (a is first, z is last)
 
-### Conventional builds
+### Conventional builds (basically not used at all in this project)
 
 **@canary** - Experimental builds <br/>
 **@nightly** - Frequent development builds <br/>
@@ -18,7 +20,7 @@ Version number will be distinguished as follows:
 **@rc** - Release candidate <br/>
 **@legacy** - Older builds, for compatibility <br/>
 
-### Custom builds
+### Custom builds (used, not-so frequently)
 
 **@hectare** - Ultimate barebone <br/>
 **@mid** - Not bad, but also not good <br/>
@@ -28,16 +30,21 @@ Version number will be distinguished as follows:
 
 Otherwise if there's no custom builds or conventional builds, then it's a normal build!
 
-## Ver. 1.1c@nightly
+## Ver. 1.1c@rc-nightly
 
 24 December, 2026
 <br/>
 
 Brief description: Added responsive web elements (mobiles won't struggle no more!).
 
+TLDR: Last update before hackclub submission.
+
 - Added UI responsive layout (Very early, so expect glitches: mobile, tablet, displays that can't go big)
 - UI redesign **actually** completed (everything doesn't look bland, like actually)
--
+- Wrote a README
+- Added Drag and Drop mode!
+- Added CD overlay!
+- A bit more UI redesign on buttons hover (for the 3 modes: cd, vinyl, and cassette)
 
 ## Ver. 1.1b@nightly
 
@@ -50,6 +57,7 @@ Brief description: Fixed the bad website design and also some stuffs.
   - Duration on load not working (before, every time you load a page, the overall duration of a music is 0:00)
   - Song index jumps back to the first song even if the song is on other index far from 1st
 - UI redesign completed (everything doesn't look bland, basically)
+- Added live time
 
 ## Ver. 1.1a@rev
 
